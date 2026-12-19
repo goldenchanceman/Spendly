@@ -1,0 +1,14 @@
+import express from "express";
+import cors from "cors";
+import transactionRoutes from "./routes/transaction.routes";
+import dashboardRoutes from "./routes/dashboard.routes";
+import { errorHandler, notFoundHandler } from "./middleware/error.middleware";
+const app = express();
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:3000" }));
+app.use(express.json());
+app.get("/api/health", (_req, res) => res.json({ status: "ok", message: "Spendly API is running" }));
+app.use("/api/transactions", transactionRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use(notFoundHandler);
+app.use(errorHandler);
+export default app;

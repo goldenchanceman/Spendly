@@ -1,0 +1,3 @@
+import { Router } from "express";
+import { createTransaction,deleteTransaction,getTransactionById,getTransactions,updateTransaction } from "../controllers/transaction.controller";
+const router=Router(); router.get("/",getTransactions); router.get("/:id",getTransactionById); router.post("/",createTransaction); router.patch("/:id",updateTransaction); router.delete("/:id",deleteTransaction); export default router;

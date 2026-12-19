@@ -1,0 +1,5 @@
+import { z } from "zod";
+const transactionType = z.enum(["INCOME", "EXPENSE"]);
+export const createTransactionSchema = z.object({ title:z.string().trim().min(1).max(120), amount:z.coerce.number().positive().finite(), type:transactionType, category:z.string().trim().min(1).max(60), date:z.coerce.date(), description:z.string().trim().max(500).optional().nullable() });
+export const updateTransactionSchema = createTransactionSchema.partial().refine(data => Object.keys(data).length > 0, "Provide at least one field to update");
+export const transactionQuerySchema = z.object({ type:transactionType.optional(), category:z.string().trim().optional(), search:z.string().trim().optional(), from:z.coerce.date().optional(), to:z.coerce.date().optional(), sort:z.enum(["asc","desc"]).optional().default("desc") });
